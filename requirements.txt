@@ -2,3 +2,4 @@ streamlit>=1.30
 qrcode[pil]>=7.4
 Pillow>=10.0
 pillow-heif
+google-genai
