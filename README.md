@@ -26,10 +26,10 @@ pip install -r requirements.txt
 
 ## Run the application
 
-Save the application code as `app.py`, then run:
+Save the application code as `app_correct.py` or `app_with_id.py`, then run:
 
 ```bash
-streamlit run app.py
+streamlit run [file_name]
 ```
 
 Open the local URL shown in the terminal by Streamlit.
