@@ -695,28 +695,208 @@ if "label_image" in st.session_state:
     )
 
 
+# # ==================================================
+# # BROWSER PRINTING
+# # Brother QL-810Wc
+# # Label size: 62 mm x 29 mm
+# # ==================================================
+
+# st.subheader("🖨️ Print label")
+
+# if "label_image" in st.session_state:
+
+#     label_image = st.session_state["label_image"]
+
+#     buffer = io.BytesIO()
+
+#     label_image.save(
+
+#         buffer,
+
+#         format="PNG",
+
+#         dpi=(300, 300)
+
+#     )
+
+#     image_base64 = base64.b64encode(
+#         buffer.getvalue()
+#     ).decode("utf-8")
+
+#     print_html = f"""
+
+#     <!DOCTYPE html>
+
+#     <html>
+
+#     <head>
+
+#         <meta charset="UTF-8">
+
+#         <style>
+
+#             @page {{
+#                 size: 62mm 29mm;
+#                 margin: 0mm;
+#             }}
+
+#             html, body {{
+#                 width: 62mm;
+#                 height: 29mm;
+#                 margin: 0;
+#                 padding: 0;
+#             }}
+
+#             .print-button {{
+#                 background: #ff4b4b;
+#                 color: white;
+#                 border: none;
+#                 padding: 12px 30px;
+#                 font-size: 17px;
+#                 font-weight: bold;
+#                 border-radius: 8px;
+#                 cursor: pointer;
+#             }}
+
+#         </style>
+
+#     </head>
+
+#     <body>
+
+#         <button
+#             class="print-button"
+#             onclick="printLabel()"
+#         >
+#             🖨️ PRINT LABEL
+#         </button>
+
+#         <script>
+
+#             function printLabel() {{
+
+#                 const printWindow = window.open(
+#                     "",
+#                     "_blank",
+#                     "width=800,height=600"
+#                 );
+
+#                 if (!printWindow) {{
+
+#                     alert(
+#                         "Please allow pop-ups for this website."
+#                     );
+
+#                     return;
+
+#                 }}
+
+#                 printWindow.document.open();
+
+#                 printWindow.document.write(`
+
+#                     <!DOCTYPE html>
+
+#                     <html>
+
+#                     <head>
+
+#                         <title>Brother Label</title>
+
+#                         <style>
+
+#                             @page {{
+#                                 size: 62mm 29mm;
+#                                 margin: 0mm;
+#                             }}
+
+#                             html, body {{
+#                                 width: 62mm;
+#                                 height: 29mm;
+#                                 margin: 0;
+#                                 padding: 0;
+#                             }}
+
+#                             body {{
+#                                 overflow: hidden;
+#                             }}
+
+#                             img {{
+#                                 display: block;
+#                                 width: 62mm;
+#                                 height: 29mm;
+#                                 margin: 0;
+#                                 padding: 0;
+#                             }}
+
+#                             @media print {{
+
+#                                 * {{
+#                                     -webkit-print-color-adjust: exact;
+#                                     print-color-adjust: exact;
+#                                 }}
+
+#                             }}
+
+#                         </style>
+
+#                     </head>
+
+#                     <body>
+
+#                         <img
+#                             src="data:image/png;base64,{image_base64}"
+#                             onload="window.print()"
+#                         >
+
+#                     </body>
+
+#                     </html>
+
+#                 `);
+
+#                 printWindow.document.close();
+
+#             }}
+
+#         </script>
+
+#     </body>
+
+#     </html>
+
+#     """
+
+#     components.html(
+
+#         print_html,
+
+#         height=75,
+
+#         scrolling=False
+
+    # )
+
 # ==================================================
-# BROWSER PRINTING
+# PRINTING
 # Brother QL-810Wc
-# Label size: 62 mm x 29 mm
+# 62 mm continuous roll
+# Label length: 29 mm
 # ==================================================
 
-st.subheader("🖨️ Print label")
+st.subheader("🖨️ Print your label")
 
 if "label_image" in st.session_state:
 
     label_image = st.session_state["label_image"]
 
+    # Convert label to Base64
     buffer = io.BytesIO()
 
     label_image.save(
-
         buffer,
-
         format="PNG",
-
         dpi=(300, 300)
-
     )
 
     image_base64 = base64.b64encode(
@@ -724,61 +904,65 @@ if "label_image" in st.session_state:
     ).decode("utf-8")
 
     print_html = f"""
-
     <!DOCTYPE html>
-
     <html>
-
     <head>
-
         <meta charset="UTF-8">
 
         <style>
-
-            @page {{
-                size: 62mm 29mm;
-                margin: 0mm;
-            }}
-
-            html, body {{
-                width: 62mm;
-                height: 29mm;
-                margin: 0;
-                padding: 0;
+            body {{
+                font-family: Arial, sans-serif;
+                text-align: center;
+                margin: 10px;
             }}
 
             .print-button {{
-                background: #ff4b4b;
-                color: white;
+                display: block;
+                width: 100%;
+                padding: 15px;
+                margin: 10px 0;
                 border: none;
-                padding: 12px 30px;
-                font-size: 17px;
-                font-weight: bold;
                 border-radius: 8px;
+                color: white;
+                font-size: 16px;
+                font-weight: bold;
                 cursor: pointer;
             }}
 
-        </style>
+            .computer {{
+                background: #2878c8;
+            }}
 
+            .iphone {{
+                background: #16a34a;
+            }}
+        </style>
     </head>
 
     <body>
 
         <button
-            class="print-button"
+            class="print-button computer"
             onclick="printLabel()"
         >
-            🖨️ PRINT LABEL
+            🖥️ PRINT FROM COMPUTER
+        </button>
+
+        <button
+            class="print-button iphone"
+            onclick="printLabel()"
+        >
+            📱 PRINT FROM IPHONE
         </button>
 
         <script>
 
             function printLabel() {{
 
+                // Open print window directly from user action
                 const printWindow = window.open(
                     "",
-                    "_blank",
-                    "width=800,height=600"
+                    "_blank"
                 );
 
                 if (!printWindow) {{
@@ -788,8 +972,10 @@ if "label_image" in st.session_state:
                     );
 
                     return;
-
                 }}
+
+                const imageData =
+                    "data:image/png;base64,{image_base64}";
 
                 printWindow.document.open();
 
@@ -801,13 +987,19 @@ if "label_image" in st.session_state:
 
                     <head>
 
+                        <meta charset="UTF-8">
+
                         <title>Brother Label</title>
+
+                        <meta name="viewport"
+                              content="width=device-width,
+                                       initial-scale=1">
 
                         <style>
 
                             @page {{
                                 size: 62mm 29mm;
-                                margin: 0mm;
+                                margin: 0;
                             }}
 
                             html, body {{
@@ -815,9 +1007,6 @@ if "label_image" in st.session_state:
                                 height: 29mm;
                                 margin: 0;
                                 padding: 0;
-                            }}
-
-                            body {{
                                 overflow: hidden;
                             }}
 
@@ -830,6 +1019,13 @@ if "label_image" in st.session_state:
                             }}
 
                             @media print {{
+
+                                html, body {{
+                                    width: 62mm;
+                                    height: 29mm;
+                                    margin: 0;
+                                    padding: 0;
+                                }}
 
                                 * {{
                                     -webkit-print-color-adjust: exact;
@@ -845,8 +1041,12 @@ if "label_image" in st.session_state:
                     <body>
 
                         <img
-                            src="data:image/png;base64,{image_base64}"
-                            onload="window.print()"
+                            id="label"
+                            src="${{imageData}}"
+                            onload="
+                                window.focus();
+                                window.print();
+                            "
                         >
 
                     </body>
@@ -862,17 +1062,17 @@ if "label_image" in st.session_state:
         </script>
 
     </body>
-
     </html>
-
     """
 
     components.html(
-
         print_html,
-
-        height=75,
-
+        height=140,
         scrolling=False
+    )
 
+else:
+
+    st.info(
+        "Generate a label first to enable printing."
     )
